@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MMO Build Planner",
+  "version": "0.1.0",
+  "identifier": "com.vytharion.mmo-build-planner",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "bun run dev --cwd ../ui",
+    "beforeBuildCommand": "bun run build --cwd ../ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MMO Build Planner",
+        "width": 900,
+        "height": 680,
+        "resizable": true,
+        "minWidth": 720,
+        "minHeight": 540,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc:; img-src 'self' data:;",
+      "assetProtocol": {
+        "enable": false,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "msi", "deb"],
+    "icon": ["icons/icon.icns", "icons/icon.ico", "icons/32x32.png"],
+    "category": "Utility",
+    "shortDescription": "Plan your MMO gear build offline.",
+    "longDescription": "Loads public stat tables from bundled JSON, computes set bonuses + DPS estimates, ships as a ~3 MB native binary."
+  }
+}

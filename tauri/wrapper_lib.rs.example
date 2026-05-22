@@ -1,0 +1,71 @@
+// Illustrative — drop this into a `cargo create-tauri-app`-generated
+// `src-tauri/src/lib.rs` to bridge the core crate into Tauri commands.
+//
+// This file is NOT compiled by the workspace at the repository root.
+// To activate, run `cargo create-tauri-app mmo-build-planner-desktop`
+// then add `mmo_build_planner = { path = "../mmo-build-planner-tauri-vs-electron" }`
+// to its `src-tauri/Cargo.toml` and copy the body of this file.
+
+use mmo_build_planner::calc::{
+    applied_set_bonuses, derive_damage, merge_totals, sum_item_rolls, EquippedBuild,
+};
+use mmo_build_planner::data::BuildDatabase;
+use mmo_build_planner::Stat;
+use serde::Serialize;
+use std::collections::HashMap;
+
+#[derive(Serialize)]
+struct CalcResult {
+    raw_totals: HashMap<String, i32>,
+    set_bonuses: HashMap<String, i32>,
+    final_totals: HashMap<String, i32>,
+    base: f64,
+    crit_chance: f64,
+    crit_multiplier: f64,
+    expected_dps: f64,
+}
+
+#[tauri::command]
+fn calc_build(item_ids: Vec<String>) -> Result<CalcResult, String> {
+    let db = BuildDatabase::bundled().map_err(|e| e.to_string())?;
+    let mut build = EquippedBuild::new();
+    for id in &item_ids {
+        let it = db.items.get(id).ok_or_else(|| format!("unknown item: {}", id))?;
+        build.equip(it);
+    }
+
+    let raw = sum_item_rolls(&build);
+    let sets = applied_set_bonuses(&build, &db);
+    let final_totals = merge_totals(raw.clone(), sets.clone());
+    let dmg = derive_damage(&final_totals);
+
+    Ok(CalcResult {
+        raw_totals: stringify(&raw),
+        set_bonuses: stringify(&sets),
+        final_totals: stringify(&final_totals),
+        base: dmg.base,
+        crit_chance: dmg.crit_chance,
+        crit_multiplier: dmg.crit_multiplier,
+        expected_dps: dmg.expected_dps(),
+    })
+}
+
+#[tauri::command]
+fn list_items() -> Result<Vec<mmo_build_planner::Item>, String> {
+    let db = BuildDatabase::bundled().map_err(|e| e.to_string())?;
+    let mut items: Vec<_> = db.items.into_values().collect();
+    items.sort_by(|a, b| a.id.cmp(&b.id));
+    Ok(items)
+}
+
+fn stringify(totals: &HashMap<Stat, i32>) -> HashMap<String, i32> {
+    totals.iter().map(|(k, v)| (format!("{:?}", k), *v)).collect()
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![calc_build, list_items])
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
