@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ember_circlet",
+    "name": "Ember Circlet",
+    "slot": "head",
+    "rolls": [["attack", 80], ["crit_rate", 4], ["element_fire", 30]],
+    "set_id": "emberforge"
+  },
+  {
+    "id": "ember_robe",
+    "name": "Ember Robe",
+    "slot": "chest",
+    "rolls": [["hp", 600], ["element_fire", 50]],
+    "set_id": "emberforge"
+  },
+  {
+    "id": "ember_gloves",
+    "name": "Ember Gloves",
+    "slot": "hands",
+    "rolls": [["attack", 60], ["crit_damage", 12]],
+    "set_id": "emberforge"
+  },
+  {
+    "id": "ember_pants",
+    "name": "Ember Pants",
+    "slot": "legs",
+    "rolls": [["hp", 500], ["defense", 60]],
+    "set_id": "emberforge"
+  },
+  {
+    "id": "tide_helm",
+    "name": "Tide Helm",
+    "slot": "head",
+    "rolls": [["hp", 700], ["resist_fire", 8]],
+    "set_id": "tidecaller"
+  },
+  {
+    "id": "tide_robe",
+    "name": "Tide Robe",
+    "slot": "chest",
+    "rolls": [["defense", 90], ["element_water", 40]],
+    "set_id": "tidecaller"
+  },
+  {
+    "id": "tide_gloves",
+    "name": "Tide Gloves",
+    "slot": "hands",
+    "rolls": [["attack", 40], ["element_water", 25]],
+    "set_id": "tidecaller"
+  },
+  {
+    "id": "tide_pants",
+    "name": "Tide Pants",
+    "slot": "legs",
+    "rolls": [["hp", 450], ["resist_water", 10]],
+    "set_id": "tidecaller"
+  },
+  {
+    "id": "swift_boots",
+    "name": "Swift Boots",
+    "slot": "feet",
+    "rolls": [["speed", 20], ["hp", 200]]
+  },
+  {
+    "id": "iron_boots",
+    "name": "Iron Boots",
+    "slot": "feet",
+    "rolls": [["defense", 80], ["hp", 350]]
+  },
+  {
+    "id": "ember_lance",
+    "name": "Ember Lance",
+    "slot": "weapon",
+    "rolls": [["attack", 220], ["element_fire", 70], ["crit_damage", 25]],
+    "set_id": "emberforge"
+  },
+  {
+    "id": "tide_staff",
+    "name": "Tide Staff",
+    "slot": "weapon",
+    "rolls": [["attack", 180], ["element_water", 90], ["crit_rate", 6]],
+    "set_id": "tidecaller"
+  },
+  {
+    "id": "kite_shield",
+    "name": "Kite Shield",
+    "slot": "offhand",
+    "rolls": [["defense", 120], ["hp", 250]]
+  },
+  {
+    "id": "twin_ring",
+    "name": "Twin Ring",
+    "slot": "accessory",
+    "rolls": [["crit_rate", 7], ["crit_damage", 18]]
+  },
+  {
+    "id": "sentry_amulet",
+    "name": "Sentry Amulet",
+    "slot": "accessory",
+    "rolls": [["hp", 400], ["resist_fire", 6], ["resist_water", 6]]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "emberforge",
+    "name": "Emberforge",
+    "tiers": [
+      { "pieces": 2, "bonus": [["element_fire", 40]] },
+      { "pieces": 4, "bonus": [["attack", 100], ["crit_damage", 15]] }
+    ]
+  },
+  {
+    "id": "tidecaller",
+    "name": "Tidecaller",
+    "tiers": [
+      { "pieces": 2, "bonus": [["element_water", 40]] },
+      { "pieces": 4, "bonus": [["defense", 80], ["hp", 800]] }
+    ]
+  },
+  {
+    "id": "shadowstep",
+    "name": "Shadowstep",
+    "tiers": [
+      { "pieces": 2, "bonus": [["speed", 15]] },
+      { "pieces": 4, "bonus": [["crit_rate", 10], ["attack", 80]] }
+    ]
+  }
+]
